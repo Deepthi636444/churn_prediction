@@ -1,0 +1,52 @@
+body {
+  background: #f8f9fa;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.card {
+  border: 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+/* Hero styles */
+.hero {
+  background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+  color: white;
+  border-radius: .5rem;
+}
+.hero .lead {
+  color: rgba(255,255,255,0.95);
+}
+
+.feature-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(13,110,253,0.12);
+}
+
+.stat-badge {
+  font-size: .9rem;
+  padding: .45rem .6rem;
+  border-radius: .5rem;
+}
+
+/* Single-topic summary card */
+.summary-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), #ffffff);
+  border-radius: .6rem;
+  padding: 1.6rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.summary-card h3 {
+  margin-bottom: .5rem;
+}
+.summary-card p {
+  margin-bottom: 0;
+  color: #334155;
+  font-size: 1.05rem;
+}

@@ -1,0 +1,97 @@
+{% extends 'predictor/base.html' %}
+
+{% block content %}
+<div class="hero p-5 mb-4">
+  <div class="container-fluid py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold">Keep your customers longer with intelligent churn predictions</h1>
+        <p class="lead col-md-9">Identify customers at risk and get clear, actionable reasons so your retention team can prioritize the right offers.</p>
+        <p class="mt-4">
+          <a class="btn btn-light btn-lg me-2" href="{% url 'predictor:predict' %}" role="button"><i class="bi bi-activity me-2"></i>Make a Prediction</a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'predictor:dashboard' %}"><i class="bi bi-bar-chart-line me-2"></i>View Dashboard</a>
+        </p>
+      </div>
+      <div class="col-lg-5 text-center mt-4 mt-lg-0">
+        <!-- simple illustrative SVG -->
+        <svg width="260" height="180" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="260" height="180" rx="12" fill="rgba(255,255,255,0.06)"/>
+          <path d="M20 130 L60 80 L100 110 L140 60 L180 90 L220 40" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+          <circle cx="60" cy="80" r="6" fill="#fff"/>
+          <circle cx="140" cy="60" r="6" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-4">
+    <div class="card feature-card shadow-sm p-3 h-100">
+      <div class="d-flex align-items-start">
+        <i class="bi bi-gear-fill fs-2 text-primary me-3"></i>
+        <div>
+          <h5 class="card-title mb-1">Reliable Model</h5>
+          <p class="card-text">Random Forest trained on realistic synthetic data. Easy to retrain with your own CSV.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card feature-card shadow-sm p-3 h-100">
+      <div class="d-flex align-items-start">
+        <i class="bi bi-graph-up-arrow fs-2 text-success me-3"></i>
+        <div>
+          <h5 class="card-title mb-1">Visual Insights</h5>
+          <p class="card-text">Interactive charts break down churn drivers and risk groups for easy prioritization.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card feature-card shadow-sm p-3 h-100">
+      <div class="d-flex align-items-start">
+        <i class="bi bi-chat-left-text-fill fs-2 text-warning me-3"></i>
+        <div>
+          <h5 class="card-title mb-1">Actionable Reasons</h5>
+          <p class="card-text">Each prediction includes human-readable reasons you can act on immediately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Single-topic summary: centered and prominent -->
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-center">
+    <div class="summary-card col-11 col-md-8">
+      <div class="d-flex align-items-start">
+        <i class="bi bi-lightbulb-fill fs-2 text-primary me-3"></i>
+        <div>
+          <h3>At a glance</h3>
+          <p>Predict which customers are most likely to churn (leave) using a trained Random Forest model. For each customer we return a churn probability, a simple risk category (High / Medium / Low), and short human-readable reasons derived from feature importances — all so your team can prioritize retention actions quickly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-5">
+  <div class="col-md-8">
+    <h4>How it works</h4>
+    <ol>
+      <li>Provide customer metrics (tenure, payments, usage patterns) via the prediction form.</li>
+      <li>The model returns a churn probability and a risk category (High / Medium / Low).</li>
+      <li>Use the short textual reasons to plan targeted retention actions.</li>
+    </ol>
+  </div>
+  <div class="col-md-4 text-center">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <div class="mb-2"><strong>Try the demo model</strong></div>
+      <div class="mb-2"><span class="stat-badge bg-light">Model: demo</span></div>
+      <a class="btn btn-primary mt-2" href="{% url 'predictor:predict' %}">Try a sample prediction</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

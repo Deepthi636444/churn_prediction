@@ -1,0 +1,75 @@
+{% extends 'predictor/base.html' %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Overall Churn</h5>
+      <canvas id="churnPie"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Feature Importances</h5>
+      <canvas id="featBar"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Risk Breakdown</h5>
+      <canvas id="riskPie"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Risk Counts</h5>
+      <ul id="riskCounts" class="list-unstyled mb-0"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('{% url "predictor:api_stats" %}')
+  .then(r => r.json())
+  .then(data => {
+    const pieCtx = document.getElementById('churnPie');
+    new Chart(pieCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Churn', 'Stay'],
+        datasets: [{ data: [data.churned, data.stay], backgroundColor: ['#dc3545', '#198754'] }]
+      }
+    });
+
+    const fi = data.feature_importances || {};
+    const names = Object.keys(fi);
+    const vals = names.map(k => fi[k]);
+    const barCtx = document.getElementById('featBar');
+    new Chart(barCtx, { type: 'bar', data: { labels: names, datasets: [{ label: 'Importance', data: vals, backgroundColor: '#0d6efd' }] } });
+
+    // Risk breakdown
+    const rc = data.risk_counts || {High:0, Medium:0, Low:0};
+    const riskCtx = document.getElementById('riskPie');
+    new Chart(riskCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['High', 'Medium', 'Low'],
+        datasets: [{ data: [rc.High, rc.Medium, rc.Low], backgroundColor: ['#dc3545', '#ffc107', '#198754'] }]
+      }
+    });
+
+    // Populate counts
+    const ul = document.getElementById('riskCounts');
+    ul.innerHTML = `
+      <li><strong>High:</strong> ${rc.High}</li>
+      <li><strong>Medium:</strong> ${rc.Medium}</li>
+      <li><strong>Low:</strong> ${rc.Low}</li>
+    `;
+  });
+</script>
+
+{% endblock %}
